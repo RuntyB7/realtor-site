@@ -85,10 +85,11 @@ function Navbar() {
             </a>
           ))}
           <button
-            onClick={() => navGoTo("#contact")}
-            className="bg-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.36_0.1_155)] text-white font-body text-sm font-semibold px-5 py-2.5 rounded transition-all duration-200 hover:shadow-lg"
+            onClick={() => navGoTo("./..")}
+            className="inline-flex items-center gap-2 bg-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.36_0.1_155)] text-white font-body text-sm font-semibold px-5 py-2.5 rounded transition-all duration-200 hover:shadow-lg"
           >
-            Free Evaluation
+            <ArrowLeft size={18} />
+            Return Home
           </button>
         </div>
 
@@ -124,11 +125,19 @@ function Navbar() {
               {link.label}
             </a>
           ))}
-          <button
+          {/* <button
             onClick={() => navGoTo("#contact")}
             className="bg-[oklch(0.42_0.1_155)] text-white font-body text-sm font-semibold px-5 py-2.5 rounded text-center"
           >
             Free Evaluation
+          </button> */}
+
+          <button
+            onClick={() => navGoTo("./..")}
+            className="inline-flex items-center gap-2 bg-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.36_0.1_155)] text-white font-body text-sm font-semibold px-5 py-2.5 rounded transition-all duration-200 hover:shadow-lg"
+          >
+            <ArrowLeft size={18} />
+            Return Home
           </button>
         </div>
       )}
@@ -381,13 +390,13 @@ function SellingPage() {
             </p>
 
             <div className="flex flex-wrap gap-4 mt-9">
-              <button
+              {/* <button
                 onClick={returnHome}
                 className="inline-flex items-center gap-2 border border-white/50 hover:border-white text-white font-body font-semibold px-7 py-3.5 rounded transition-all duration-200 hover:bg-white/10"
               >
-                <ArrowLeft size={18} />
+                
                 Return Home
-              </button>
+              </button> */}
               <a
                 href="/documents/Seller-Guide-2026-Yuliya.pdf"
                 target="_blank"
@@ -398,6 +407,58 @@ function SellingPage() {
                 Download Seller Guide
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+      
+      {/* ─── What Makes a Difference ───────────────────────────────────────── */}
+      <section className="py-24 bg-white">
+        <div className="container">
+
+          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-16 items-center max-w-6xl mx-auto">
+
+            <div>
+              <div className="flex items-center gap-3 mb-5">
+                <div className="h-px w-10 bg-[oklch(0.72_0.12_75)]" />
+
+                <span className="font-body text-sm font-semibold tracking-[0.2em] uppercase text-[oklch(0.42_0.1_155)]">
+                  What Matters
+                </span>
+              </div>
+
+              <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
+                What Makes
+                <br />
+                <em className="italic text-[oklch(0.42_0.1_155)]">
+                  a Difference
+                </em>
+              </h2>
+
+              <p className="font-body text-[oklch(0.55_0.015_60)] leading-relaxed mt-6 max-w-md">
+                Selling isn't simply about putting a property on the market.
+                The right preparation, positioning, and strategy can have a
+                meaningful impact on the outcome.
+              </p>
+            </div>
+
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {focusAreas.map((item) => (
+                <div
+                  key={item.title}
+                  className="border-l-2 border-[oklch(0.42_0.1_155)] pl-6"
+                >
+                  <h3 className="font-display text-2xl font-semibold mb-3">
+                    {item.title}
+                  </h3>
+
+                  <p className="font-body text-sm text-[oklch(0.55_0.015_60)] leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
           </div>
         </div>
       </section>
@@ -471,58 +532,7 @@ function SellingPage() {
       </section>
 
 
-      {/* ─── What Makes a Difference ───────────────────────────────────────── */}
-      <section className="py-24 bg-white">
-        <div className="container">
-
-          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-16 items-center max-w-6xl mx-auto">
-
-            <div>
-              <div className="flex items-center gap-3 mb-5">
-                <div className="h-px w-10 bg-[oklch(0.72_0.12_75)]" />
-
-                <span className="font-body text-sm font-semibold tracking-[0.2em] uppercase text-[oklch(0.42_0.1_155)]">
-                  What Matters
-                </span>
-              </div>
-
-              <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
-                What Makes
-                <br />
-                <em className="italic text-[oklch(0.42_0.1_155)]">
-                  a Difference
-                </em>
-              </h2>
-
-              <p className="font-body text-[oklch(0.55_0.015_60)] leading-relaxed mt-6 max-w-md">
-                Selling isn't simply about putting a property on the market.
-                The right preparation, positioning, and strategy can have a
-                meaningful impact on the outcome.
-              </p>
-            </div>
-
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {focusAreas.map((item) => (
-                <div
-                  key={item.title}
-                  className="border-l-2 border-[oklch(0.42_0.1_155)] pl-6"
-                >
-                  <h3 className="font-display text-2xl font-semibold mb-3">
-                    {item.title}
-                  </h3>
-
-                  <p className="font-body text-sm text-[oklch(0.55_0.015_60)] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-          </div>
-        </div>
-      </section>
-
+      
 
       {/* ─── Why Work With Me ───────────────────────────────────────────────── */}
       <section className="py-24 bg-[oklch(0.22_0.04_240)]">
