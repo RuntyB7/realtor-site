@@ -11,10 +11,10 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Link } from "wouter";
 
-// CDN Asset URLs
-const HERO_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/hero_bg-cBD34Nis7q3miMCbhDVeFe.webp";
-const YULIYA_PHOTO = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/yuliya_professional_photo_4624abc6.png";
-const SERVICE_BUYERS = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/service_buyers-jWc5TD6iUe9oMCCvCNffQt.webp";
+// CDN Asset URLs CURRENTLY NON-FUNCTIONAL!!!
+const HERO_BG = "/images/hero-bg.webp";
+const YULIYA_PHOTO = "/images/MogilnyY_02-bg.webp";
+const SERVICE_BUYERS = "/images/hero-bg.webp";
 // const SERVICE_SELLERS = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/service_sellers-eFsCU3yFM5ADmRwuKp47zK.webp";
 // const SERVICE_LAND = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/service_land-STCntRTWH7gZqarLu39FA7.webp";
 // const LISTING_HOUSE1 = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/listing_house1_b02cf5c5.jpeg";
@@ -273,24 +273,38 @@ function AboutSection() {
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Photo side */}
-          <div className="relative">
-            {/* Decorative background block */}
+          <div className="relative w-full max-w-lg mx-auto px-4 pb-6">
+
+            {/* Decorative background accents */}
             <div className="absolute -top-6 -left-6 w-48 h-48 bg-[oklch(0.42_0.1_155/0.08)] rounded-full blur-2xl" />
+
             <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-[oklch(0.72_0.12_75/0.1)] rounded-full blur-3xl" />
 
             <div className="relative">
-              {/* Offset border frame */}
-              <div className="absolute top-4 left-4 right-0 bottom-0 border-2 border-[oklch(0.42_0.1_155/0.3)] rounded-2xl" />
+
+              {/* Offset green border frame */}
+              <div
+                className="absolute inset-0 border-2 border-[oklch(0.42_0.1_155/0.3)] rounded-2xl"
+              />
+
+              {/* Professional portrait */}
               <img
                 src={YULIYA_PHOTO}
                 alt="Yuliya Mogilny — REALTOR®"
-                className="relative z-10 w-full max-w-sm mx-auto rounded-2xl shadow-2xl object-cover"
+                className="relative z-10 w-full aspect-[4/5] object-cover object-top rounded-2xl shadow-2xl"
               />
-              {/* Badge */}
+
+              {/* REALTOR® Badge */}
               <div className="absolute z-20 -bottom-5 -right-5 bg-[oklch(0.42_0.1_155)] text-white rounded-xl px-5 py-3 shadow-xl">
-                <div className="font-display text-2xl font-bold">REALTOR®</div>
-                <div className="font-body text-xs tracking-wider uppercase opacity-80">EXIT Realty Seaway</div>
+                <div className="font-display text-2xl font-bold">
+                  REALTOR®
+                </div>
+
+                <div className="font-body text-xs tracking-wider uppercase opacity-80">
+                  EXIT Realty Seaway
+                </div>
               </div>
+
             </div>
           </div>
 
