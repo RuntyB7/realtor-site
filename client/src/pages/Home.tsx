@@ -205,15 +205,13 @@ function HeroSection() {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-4 animate-fade-up animate-delay-300">
-            <a
-              href={SERVICE_INFO_IMAGE}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/Buyers"
               className="bg-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.36_0.1_155)] text-white font-body font-semibold px-8 py-4 rounded transition-all duration-200 hover:shadow-xl flex items-center gap-2"
             >
               Buying a Home
               <ArrowRight size={18} />
-            </a>
+            </Link>
 
             {/* <a
               href={SERVICE_INFO_IMAGE}
@@ -224,7 +222,10 @@ function HeroSection() {
               Selling Your Home
               <ArrowRight size={18} />
             </a> */}
-            <Link to="/Sellers" className="border-2 border-white/70 hover:border-white text-white font-body font-semibold px-8 py-4 rounded transition-all duration-200 hover:bg-white/10 flex items-center gap-2">
+            <Link 
+              to="/Sellers" 
+              className="border-2 border-white/70 hover:border-white text-white font-body font-semibold px-8 py-4 rounded transition-all duration-200 hover:bg-white/10 flex items-center gap-2"
+            >
               Selling Your Home <ArrowRight size={18} />
             </Link>
           </div>
