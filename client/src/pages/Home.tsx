@@ -11,17 +11,22 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Link } from "wouter";
 
-// CDN Asset URLs CURRENTLY NON-FUNCTIONAL!!!
+// Locally hosted images for the hero section, brand story, and services. These images are optimized for web use and are stored in the public/images directory.
 const HERO_BG = "/images/hero-bg.webp";
 const YULIYA_PHOTO = "/images/MogilnyY_02-bg.webp";
 const SERVICE_BUYERS = "/images/hero-bg.webp";
+// Public access key for submitting forms to Web3Forms API for use on the client side. This key is safe to expose in the frontend code.
+// OLD
+// const WEB3FORMS_ACCESS_KEY = "c8d123d6-c1ff-4085-ba91-fa63c23a43a0";
+// NEW
+const WEB3FORMS_ACCESS_KEY = "cab779cf-ff9d-4ce3-95bd-c124e7e37203";
+// Currently using Web3Forms API endpoint for form submissions. This endpoint is safe to use on the client side.
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 // const SERVICE_SELLERS = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/service_sellers-eFsCU3yFM5ADmRwuKp47zK.webp";
 // const SERVICE_LAND = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/service_land-STCntRTWH7gZqarLu39FA7.webp";
 // const LISTING_HOUSE1 = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/listing_house1_b02cf5c5.jpeg";
 // const LISTING_HOUSE2 = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451840054/Kj7uVMqMvLFGy8XLMv7mcP/listing_house2_7f525c0f.jpeg";
 
-// Temporary information image —> replace this with the final client-provided image
-const SERVICE_INFO_IMAGE = SERVICE_BUYERS;
 
 
 
@@ -205,15 +210,13 @@ function HeroSection() {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-4 animate-fade-up animate-delay-300">
-            <a
-              href={SERVICE_INFO_IMAGE}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/Buyers"
               className="bg-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.36_0.1_155)] text-white font-body font-semibold px-8 py-4 rounded transition-all duration-200 hover:shadow-xl flex items-center gap-2"
             >
               Buying a Home
               <ArrowRight size={18} />
-            </a>
+            </Link>
 
             {/* <a
               href={SERVICE_INFO_IMAGE}
@@ -224,7 +227,10 @@ function HeroSection() {
               Selling Your Home
               <ArrowRight size={18} />
             </a> */}
-            <Link to="/Sellers" className="border-2 border-white/70 hover:border-white text-white font-body font-semibold px-8 py-4 rounded transition-all duration-200 hover:bg-white/10 flex items-center gap-2">
+            <Link 
+              to="/Sellers" 
+              className="border-2 border-white/70 hover:border-white text-white font-body font-semibold px-8 py-4 rounded transition-all duration-200 hover:bg-white/10 flex items-center gap-2"
+            >
               Selling Your Home <ArrowRight size={18} />
             </Link>
           </div>
@@ -1638,6 +1644,9 @@ function ContactSection() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  /**
+   * PRLIMINARY IMPLEMENTATION OF THE CONTACT FORM SUBMISSION
+   */
   // const handleSubmit = async (e: React.FormEvent) => {
   //   e.preventDefault();
   //   if (!form.firstName || !form.email || !form.message) {
@@ -1650,69 +1659,186 @@ function ContactSection() {
   //   toast.success("Thank you! Yuliya will be in touch with you shortly.");
   //   setForm({ firstName: "", lastName: "", email: "", phone: "", interest: "", message: "" });
   // };
-  const handleSubmit = (e: React.FormEvent) => {
+
+  /** 
+   * OUTDATED MAILTO IMPLEMENTATION OF THE CONTACT FORM
+   * */ 
+  // const handleSubmit = (e: React.FormEvent) => {
+  //   e.preventDefault();
+
+  //   if (!form.firstName || !form.email || !form.message) {
+  //     toast.error("Please fill in all required fields.");
+  //     return;
+  //   }
+
+  //   setSubmitting(true);
+
+  //   const recipient = "yuliya@exitrealtyseaway.com";
+
+  //   const subject = `Website Inquiry from ${form.firstName}${
+  //     form.lastName ? ` ${form.lastName}` : ""
+  //   }`;
+
+  //   const body = [
+  //     `Name: ${form.firstName}${form.lastName ? ` ${form.lastName}` : ""}`,
+  //     `Email: ${form.email}`,
+  //     `Phone: ${form.phone || "Not provided"}`,
+  //     `Interested In: ${
+  //       form.interest
+  //         ? form.interest === "buying"
+  //           ? "Buying a Home"
+  //           : form.interest === "selling"
+  //             ? "Selling My Home"
+  //             : form.interest === "land"
+  //               ? "Rural / Land Property"
+  //               : form.interest === "evaluation"
+  //                 ? "Free Home Evaluation"
+  //                 : form.interest === "rental"
+  //                   ? "Rental Property"
+  //                   : "General Inquiry"
+  //         : "Not specified"
+  //     }`,
+  //     "",
+  //     "Message:",
+  //     form.message,
+  //   ].join("\n");
+
+  //   const mailtoUrl =
+  //     `mailto:${recipient}` +
+  //     `?subject=${encodeURIComponent(subject)}` +
+  //     `&body=${encodeURIComponent(body)}`;
+
+  //   window.location.href = mailtoUrl;
+
+  //   setSubmitting(false);
+
+  //   toast.success(
+  //     "Message prepared! Your email client has been opened with your inquiry addressed to Yuliya."
+  //   );
+
+  //   setForm({
+  //     firstName: "",
+  //     lastName: "",
+  //     email: "",
+  //     phone: "",
+  //     interest: "",
+  //     message: "",
+  //   });
+  // };
+
+  /**
+   * NEW IMPLEMENTATION OF THE CONTACT FORM USING EMAILJS POWERED BY ONLINE PROVIDERS
+   */
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
 
-    if (!form.firstName || !form.email || !form.message) {
+    if (submitting) return;
+
+    // Validate required fields.
+    if (
+      !form.firstName.trim() ||
+      !form.email.trim() ||
+      !form.message.trim()
+    ) {
       toast.error("Please fill in all required fields.");
       return;
     }
 
     setSubmitting(true);
 
-    const recipient = "yuliya@exitrealtyseaway.com";
+    // Convert internal option values into readable labels.
+    const interestLabels: Record<string, string> = {
+      buying: "Buying a Home",
+      selling: "Selling My Home",
+      land: "Rural / Land Property",
+      evaluation: "Free Home Evaluation",
+      rental: "Rental Property",
+      other: "General Inquiry",
+    };
 
-    const subject = `Website Inquiry from ${form.firstName}${
-      form.lastName ? ` ${form.lastName}` : ""
-    }`;
+    const fullName =
+      `${form.firstName} ${form.lastName}`.trim();
 
-    const body = [
-      `Name: ${form.firstName}${form.lastName ? ` ${form.lastName}` : ""}`,
-      `Email: ${form.email}`,
-      `Phone: ${form.phone || "Not provided"}`,
-      `Interested In: ${
-        form.interest
-          ? form.interest === "buying"
-            ? "Buying a Home"
-            : form.interest === "selling"
-              ? "Selling My Home"
-              : form.interest === "land"
-                ? "Rural / Land Property"
-                : form.interest === "evaluation"
-                  ? "Free Home Evaluation"
-                  : form.interest === "rental"
-                    ? "Rental Property"
-                    : "General Inquiry"
-          : "Not specified"
-      }`,
-      "",
-      "Message:",
-      form.message,
-    ].join("\n");
+    const interest =
+      interestLabels[form.interest] || "Not specified";
 
-    const mailtoUrl =
-      `mailto:${recipient}` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
+    try {
+      const formData = new FormData();
 
-    window.location.href = mailtoUrl;
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
 
-    setSubmitting(false);
+      // Email configuration.
+      formData.append(
+        "subject",
+        `FindHomeTown Inquiry — ${fullName}`
+      );
 
-    toast.success(
-      "Message prepared! Your email client has been opened with your inquiry addressed to Yuliya."
-    );
+      formData.append(
+        "from_name",
+        "FindHomeTown Website"
+      );
 
-    setForm({
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      interest: "",
-      message: "",
-    });
+      // Contact information.
+      formData.append("name", fullName);
+      formData.append("email", form.email.trim());
+      formData.append("replyto", form.email.trim());
+      formData.append(
+        "phone",
+        form.phone.trim() || "Not provided"
+      );
+      formData.append("interest", interest);
+      formData.append("message", form.message.trim());
+
+      const botcheck = new FormData(e.currentTarget).get("botcheck");
+      if(botcheck) {
+        formData.append("botcheck", String(botcheck));
+      }
+
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Contact form submission failed."
+        );
+      }
+
+      // Confirm successful submission.
+      toast.success("Thank you for reaching out!", {
+        description:
+          "Your inquiry has been submitted successfully. Yuliya will be in touch with you shortly.",
+        duration: 6000,
+      });
+
+      // Reset the form only after a successful submission.
+      setForm({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        interest: "",
+        message: "",
+      });
+
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+
+      toast.error("Unable to send your message.", {
+        description:
+          "Please try again or contact Yuliya directly by phone or email.",
+        duration: 6000,
+      });
+
+    } finally {
+      setSubmitting(false);
+    }
   };
-
   return (
     <section id="contact" className="py-24 bg-[oklch(0.22_0.04_240)]">
       <div className="container">
@@ -1809,6 +1935,7 @@ function ContactSection() {
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
+              <input type="checkbox" name="botcheck" style={{ display: "none" }} className="hidden" tabIndex={-1} autoComplete="off" />
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="font-body text-xs font-semibold text-[oklch(0.35_0.02_240)] uppercase tracking-wider mb-1.5 block">
@@ -1911,7 +2038,7 @@ function ContactSection() {
                 {submitting ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Opening Email...
+                    Sending Message...
                   </>
                 ) : (
                   <>
