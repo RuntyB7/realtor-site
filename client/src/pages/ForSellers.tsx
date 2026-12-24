@@ -261,7 +261,6 @@ function Footer() {
 }
 
 import { ArrowRight, Check, Download, Home, MessageCircle } from "lucide-react";
-import { navigate } from "wouter/use-browser-location";
 import { useLocation } from "wouter";
 
 // ─── Selling Your Home Page ──────────────────────────────────────────────────
@@ -398,7 +397,7 @@ function SellingPage() {
                 Return Home
               </button> */}
               <a
-                href="/documents/Seller-Guide-2026-Yuliya.pdf"
+                href="/documents/Seller-Guide-Yuliya.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.36_0.1_155)] text-white font-body font-semibold px-7 py-3.5 rounded transition-all duration-200 hover:shadow-xl"
@@ -613,7 +612,7 @@ function SellingPage() {
               </button>
 
               <a
-                href="/documents/Seller-Guide-2026-Yuliya.pdf"
+                href="/documents/Seller-Guide-Yuliya.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border-2 border-[oklch(0.42_0.1_155)] text-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.42_0.1_155)] hover:text-white font-body font-semibold px-8 py-3.5 rounded transition-all duration-200"

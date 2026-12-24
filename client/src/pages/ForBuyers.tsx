@@ -673,7 +673,7 @@
 //   );
 // }
 
-import { X, Menu, Mail, MapPin, Phone, ArrowLeft, ArrowRight, Check, Home, MessageCircle, Calculator } from "lucide-react";
+import { X, Menu, Mail, MapPin, Phone, ArrowLeft, ArrowRight, Check, Home, MessageCircle, Calculator, Download } from "lucide-react";
 import { useState, useEffect } from "react";
 
 function Navbar() {
@@ -1041,12 +1041,21 @@ function BuyingPage() {
                 <ArrowRight size={18} />
               </button>
 
-              <a
+              {/* <a
                 href="/#mortgage-calculator"
                 className="inline-flex items-center gap-2 border border-white/50 hover:bg-white/10 hover:border-white text-white font-body font-semibold px-7 py-3.5 rounded transition-all duration-200 hover:shadow-xl"
               >
                 <Calculator size={18} />
                 Explore Your Budget
+              </a> */}
+              <a
+                href="/documents/Buyer-Guide-Yuliya.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.36_0.1_155)] text-white font-body font-semibold px-7 py-3.5 rounded transition-all duration-200 hover:shadow-xl"
+              >
+                <Download size={18} />
+                Download Buyer Guide
               </a>
             </div>
           </div>
@@ -1246,12 +1255,22 @@ function BuyingPage() {
                 Get in Touch
               </button>
 
-              <a
+              {/* <a
                 href="/#mortgage-calculator"
                 className="inline-flex items-center gap-2 border-2 border-[oklch(0.42_0.1_155)] text-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.42_0.1_155)] hover:text-white font-body font-semibold px-8 py-3.5 rounded transition-all duration-200"
               >
                 <Calculator size={18} />
                 Mortgage Calculator
+              </a> */}
+
+              <a
+                href="/documents/Buyer-Guide-Yuliya.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-2 border-[oklch(0.42_0.1_155)] text-[oklch(0.42_0.1_155)] hover:bg-[oklch(0.42_0.1_155)] hover:text-white font-body font-semibold px-8 py-3.5 rounded transition-all duration-200"
+              >
+                <Download size={18} />
+                Download Full Guide
               </a>
 
             </div>
